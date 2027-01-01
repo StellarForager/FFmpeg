@@ -98,9 +98,9 @@ download(){
   if [ ! -z "$2" ];then
     filename="$2"
   fi
-  ../download.pl "$DOWNLOAD_DIR" "$1" "$filename" "$3" "$4"
+  "$ENV_ROOT/download.pl" "$DOWNLOAD_DIR" "$1" "$filename" "$3" "$4"
   #disable uncompress
-  REPLACE="$rebuild" CACHE_DIR="$DOWNLOAD_DIR" ../fetchurl "http://cache/$filename"
+  REPLACE="$rebuild" CACHE_DIR="$DOWNLOAD_DIR" "$ENV_ROOT/fetchurl" "http://cache/$filename"
 }
 
 echo "#### FFmpeg static build ####"
@@ -174,17 +174,22 @@ export PATH="$BIN_DIR:$PATH"
   --disable-everything \
   --disable-autodetect \
   --disable-network \
+  --disable-avdevice \
+  --disable-swresample \
+  --disable-swscale \
+  --disable-iconv \
+  --disable-ffprobe \
   $([ "$PLATFORM" = "mingw32" ] && echo "--disable-w32threads") \
   --enable-static \
   --enable-small \
   --enable-gpl \
   --enable-version3 \
   --enable-demuxer=mpegts \
-  --enable-demuxer=h264 \
+  --enable-demuxer=flv \
   --enable-decoder=h264 \
   --enable-parser=h264 \
   --enable-encoder=mjpeg \
-  --enable-muxer=image2 \
+  --enable-muxer=image2pipe \
   --enable-protocol=pipe
 PATH="$BIN_DIR:$PATH" make -j $jval
 
