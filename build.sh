@@ -182,8 +182,6 @@ export PATH="$BIN_DIR:$PATH"
   $([ "$PLATFORM" = "mingw32" ] && echo "--disable-w32threads") \
   --enable-static \
   --enable-small \
-  --enable-gpl \
-  --enable-version3 \
   --enable-demuxer=mpegts \
   --enable-demuxer=flv \
   --enable-decoder=h264 \
