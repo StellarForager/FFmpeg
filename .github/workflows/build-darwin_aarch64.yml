@@ -7,10 +7,10 @@ on:
 jobs:
   build-darwin_aarch64:
     name: Build
-    runs-on: macos-14
+    runs-on: macos-26
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4.1.1
+        uses: actions/checkout@v7.0.1
 
       - name: Build FFmpeg
         uses: ./.github/actions/build
